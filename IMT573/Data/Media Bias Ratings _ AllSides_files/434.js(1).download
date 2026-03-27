@@ -1,0 +1,85 @@
+var publirSiteID = '434';
+var currentrootDomain = location.hostname.split('.').reverse().splice(0,2).reverse().join('.');
+
+function setCookie(cname, cvalue, exdays) {
+var d = new Date();
+d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+var expires = "expires="+d.toUTCString();
+document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/;secure;domain=" + currentrootDomain;
+}
+
+function getCookie(cname) {
+var name = cname + "=";
+var ca = document.cookie.split(';');
+for(var i = 0; i < ca.length; i++) {
+var c = ca[i];
+while (c.charAt(0) == ' ') {
+c = c.substring(1);
+}
+if (c.indexOf(name) == 0) {
+  return c.substring(name.length, c.length);
+}
+}
+return "";}
+
+
+
+function abpbclostbtn(){
+var uabpb = document.getElementById("abpbConsentModal");
+uabpb.style.display = "none";
+ document.body.classList.remove("abpb-is-blurred");
+}
+
+if (!getCookie("ab-consent") ) {
+setCookie('ab-consent','1',9999);
+var abpbVisitCount = 1
+} else  {
+var abpbVisitCount = getCookie("ab-consent")
+abpbVisitCount++;
+setCookie('ab-consent',abpbVisitCount,9999);
+}
+
+function abpbConsentFunction() {
+var xabpb = document.getElementById("abpbConsentModal");
+xabpb.style.display = "block";
+
+var abpbstyleelem = document.createElement('div');
+abpbstyleelem.id="blurabpbstyle" 
+abpbstyleelem.innerHTML = "<style>body > *:not(#abpbConsentModal) { filter: blur(2px);-webkit-filter: blur(2px);}</style>";
+
+document.body.appendChild(abpbstyleelem);
+}
+var abpbShowNoticeAfter = 3
+if ( abpbVisitCount > abpbShowNoticeAfter) {
+if (!getCookie("ab-hide") ) {
+setCookie('ab-hide','1',0.5);
+var abpbVisitCount = 1
+console.log("Publir Adblock visits: " +abpbVisitCount + " ");
+document.addEventListener("DOMContentLoaded", function(event) {
+var xhttp = new XMLHttpRequest();
+xhttp.onreadystatechange = function() {
+if (this.readyState == 4 && this.status == 200) {
+
+var abpbelem = document.createElement('div');
+abpbelem.id="abpbConsentModal" 
+
+abpbelem.innerHTML += '<style>#abpbConsentModal { z-index: 999999; display: none;position: fixed; padding-top: 50px;margin: 0 auto; left: 0; top: 0;width: 100%;height: 100%; background-color: rgba(0, 0, 0, 0.5); color: #353c40;} .abpbConsent-modal-content { color:#353c40; font-family: "Trebuchet MS", sans-serif; font-size: 16px; font-weight: 500; line-height:24px;} .abpbConsent-modal-content { position: relative; background-color:#ffffff; border-color:#cccccc; border-width:1px; border-style:solid ;padding: 20px; margin: auto; width: 75%;  -webkit-animation-name: animatetop;-webkit-animation-duration: 0.4s;animation-name: animatetop;animation-duration: 0.4s}.abpbConsent-close-btn { color:#353c40 ;font-size: 24px; font-weight: bold; position: absolute; right: 10px; top: 0; cursor: pointer;}.abpbConsent-close-btn:hover {color: darkgray;}@-webkit-keyframes animatetop {from {top:-300px; opacity:0} to {top:0; opacity:1}}@keyframes animatetop {from {top:-300px; opacity:0}to {top:0; opacity:1}} .abpbConsent-modal-content { position: absolute !important; top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important;} .ebpbvisitsleft { opacity: 0.5; font-size: 14px; }#abpbConsentModal a:link { color:#3fa9f5;} #abpbConsentModal a:visited { color:#3fa9f5;} #abpbConsentModal a:hover { color:#ad974f; }</style><div class="abpbConsent-modal-content"><span onclick="abpbclostbtn()" class="abpbConsent-close-btn">&times;</span> <p style="margin-top: 10px;">Balanced news isn\'t making us rich. Partisan clickbait is much more profitable. Ads help AllSides to stay online.</p><p><strong>Please turn off your adblocker for AllSides</strong>, or remove ads by <a href="https://www.allsides.com/user/register#register" rel="nofollow">becoming a sustaining member</a>.</p></div>';
+
+document.body.appendChild(abpbelem);
+var zabpb = document.getElementById("abpbConsentModal");
+zabpb.style.display = "block";
+window.onclick = function(e){
+var vabpb = document.getElementById("abpbConsentModal");
+vabpb.style.display = "none";
+document.getElementById("blurabpbstyle").innerHTML = " ";
+
+
+}
+abpbConsentFunction();
+}
+};
+xhttp.open("GET", "https://fkrkkmxsqeb5bj9r.s3.amazonaws.com/mks.js", true);
+xhttp.send();
+ });
+} 
+} 
