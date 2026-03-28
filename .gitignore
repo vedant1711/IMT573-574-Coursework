@@ -1,3 +1,7 @@
+# Large data files (exceed GitHub's 100MB limit)
+IMT573/Data/Crime_Data.csv
+IMT573/Data/crime_beat_census_joined.csv
+
 # Virtual environment
 .venv/
 venv/
